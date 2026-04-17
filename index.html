@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special For You 💙</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  background:linear-gradient(135deg,#6ea8ff,#b8d8ff);
+}
+
+/* VIDEO BACKGROUND */
+#bgVideo{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-3;
+  filter:blur(8px) brightness(.30);
+  transform: scale(1.08);
+  transition: 1s ease;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,30,.35);
+  z-index:-2;
+}
+
+/* CARD */
+.container{
+  width:560px;
+  max-width:92%;
+  max-height:95vh;
+  overflow-y:auto;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);
+  border-radius:24px;
+  padding:30px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,.18);
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+.hidden{
+  display:none;
+}
+
+h2{
+  color:#1e4ea8;
+  margin-bottom:14px;
+}
+
+p{
+  margin:10px 0;
+  line-height:1.6;
+  color:#333;
+}
+
+input{
+  width:92%;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #c8d8ff;
+  margin-top:10px;
+  outline:none;
+  font-size:15px;
+}
+
+input:focus{
+  border-color:#5d96ff;
+}
+
+/* BUTTON */
+button{
+  border:none;
+  padding:11px 22px;
+  border-radius:14px;
+  margin:8px 5px;
+  background:linear-gradient(135deg,#4f86ff,#6db3ff);
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+  transition:.25s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(70,110,255,.25);
+}
+
+img{
+  max-width:100%;
+  max-height:42vh;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  border-radius:18px;
+  margin-top:14px;
+}
+
+.message{
+  margin-top:14px;
+  font-weight:bold;
+  white-space:pre-line;
+  line-height:1.6;
+}
+
+/* ENDING */
+#endingText{
+  text-align:left;
+  line-height:1.8;
+  font-size:17px;
+  white-space:pre-line;
+  animation:fadeText .5s ease;
+}
+
+@keyframes fadeText{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* CANDLE */
+.candle{
+  width:40px;
+  height:100px;
+  background:#3b82f6;
+  border-radius:10px;
+  margin:20px auto;
+  position:relative;
+}
+
+.flame{
+  width:20px;
+  height:30px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-24px;
+  left:50%;
+  transform:translateX(-50%);
+  box-shadow:0 0 18px orange;
+  animation:flicker .2s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:translateX(-50%) scale(1);}
+  to{transform:translateX(-50%) scale(1.08);}
+}
+
+/* CONFETTI */
+#confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.confetti-piece{
+  position:absolute;
+  width:8px;
+  height:14px;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(100vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+::-webkit-scrollbar{
+  width:6px;
+}
+::-webkit-scrollbar-thumb{
+  background:#aac6ff;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline id="bgVideo">
+<source src="videokita.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+
+<div id="confetti"></div>
+
+<!-- STEP 1 -->
+<div id="step1">
+<h2>HAIIII KAMUUUU</h2>
+<p>Masukin nama kamu dulu yaa… jangan salah, khusus orang spesial soalnya😜</p>
+<input type="text" id="nama">
+<button onclick="cekNama()">Lanjut</button>
+<div class="message" id="msg1"></div>
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="hidden">
+<h2>Hmm… yakin ini kamu?🤨</h2>
+<p>Aku manggil kamu apa hayooo</p>
+<input type="text" id="panggilan">
+<button onclick="cekPanggilan()">Lanjut</button>
+<div class="message" id="msg2"></div>
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="hidden">
+<h2>Terakhir dehhhh</h2>
+<p>Siapa nama lengkap temanmu yang cantik, manis, dan imut iniii?</p>
+<input type="text" id="namakamu">
+<button onclick="cekAku()">Masuk</button>
+<div class="message" id="msg3"></div>
+</div>
+
+<!-- SUCCESS -->
+<div id="success" class="hidden">
+<h2>YEEAYYYYY PINTERRR KALII LOHHH 🎉</h2>
+<p>Bener semuaaa😭💙</p>
+<button onclick="nextPage()">Masuk</button>
+</div>
+
+<!-- GAME 1 -->
+<div id="game1" class="hidden">
+<h2>🎮 Tebak Lagu</h2>
+<p>Tebak lagu yang ada di pikiranku sekarang, harusnya connect sih maksa nihhh😭</p>
+<input type="text" id="jawabanLagu">
+<button onclick="cekLagu()">Tebak</button>
+<button onclick="kasihClue()">Clue</button>
+<div class="message" id="msgGame"></div>
+
+<audio id="lagu1">
+<source src="sesal.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<!-- GAME 2 -->
+<div id="game2" class="hidden">
+  <h2>Lanjutin liriknya yachhh</h2>
+  <p>"jatuh cinta memang manis..."</p>
+
+  <input type="text" id="jawabanLirik">
+  <button onclick="cekLirik()">Jawab</button>
+  <button onclick="kasihClueLirik()">Clue</button>
+
+  <div class="message" id="msgLirik"></div>
+
+  <audio id="lagu2">
+    <source src="kota.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<!-- TRANSISI -->
+<div id="transition" class="hidden">
+  <p>karena kamu inget semuanyaaaa</p>
+  <p>aku mau kasih kamu sesuatuuu hihiii</p>
+  <button onclick="nextPersonal()">lanjut</button>
+</div>
+
+<!-- PERSONAL -->
+<div id="personal" class="hidden">
+  <p>mau liat cowo ganteng ga?</p>
+  <button onclick="lihatFoto()">MAU 😭</button>
+  <button onclick="gaMau()">GAK</button>
+  <div class="message" id="msgPersonal"></div>
+</div>
+
+<!-- FOTO KECIL -->
+<div id="fotoKecil" class="hidden">
+  <img id="imgKecil" src="kecil1.jpeg" width="250">
+  <div class="message" id="captionKecil">anjayy handsome boy ga tuhhh?😭</div>
+  <button onclick="nextFoto()">lagi😭</button>
+</div>
+
+<!-- FOTO MELET -->
+<div id="fotoMelet" class="hidden">
+  <h2>Pose andalan iyan</h2>
+  <p>melet miring kalo katanya😭</p>
+
+  <img id="imgMelet" src="melet1.jpeg" width="250">
+
+  <div class="message" id="captionMelet">
+    ini waktu awal bangett mainnn dan udah dengan pose meletnya ituuu
+  </div>
+
+  <button onclick="nextMelet()">lagi😭</button>
+</div>
+
+<!-- BUILD UP -->
+<div id="buildUp" class="hidden">
+  <p>udah yaaa…</p>
+  <p>kasian kamu dari tadi cape melet terusss WKWKWWKWK</p>
+  <p>aku ada sesuatu nichhh buat kamuuuu</p>
+
+  <button onclick="nextSurprise()">lanjut</button>
+</div>
+
+<!-- SURPRISE -->
+<div id="surprise" class="hidden">
+
+  <img id="imgSurprise" src="buka.jpeg" width="250">
+
+  <div class="message" id="captionSurprise">
+    eh tutup mata dulu donggg
+  </div>
+
+  <button onclick="nextSurpriseSlide()">lanjut 😭</button>
+
+</div>
+
+
+<div id="birthday" class="hidden">
+  <h2>CIEEEEE ADA YANG UDAH 20 TAHUN NICHHHHH🎉</h2>
+  <p>Ayo tiup lilinnya sekali lagii gapapaaa wkwkwkwkwk</p>
+
+  <div id="lilin" class="candle">
+    <div id="api" class="flame"></div>
+  </div>
+
+  <button onclick="tiupLilin()">TIUPPPP</button>
+
+  <div class="message" id="msgBirthday"></div>
+</div>
+
+<!-- GIFT -->
+<div id="gift" class="hidden">
+<div id="msgGift"></div>
+<img id="fotoKamu" src="kamu.jpeg" width="250" class="hidden">
+</div>
+
+<!-- TRANSISI AYAT -->
+<div id="ayatTransisi" class="hidden">
+  <p>sebelum aku banyak ngomonggg...</p>
+  <p>ada satu hal yang pengen aku kasih duluuuu</p>
+  <button onclick="nextAyat()">lanjut</button>
+</div>
+
+<!-- HALAMAN AYAT -->
+<div id="ayatPage" class="hidden">
+  <h2>Yeremia 29:11 🤍</h2>
+  <p>
+  “Sebab Aku ini mengetahui rancangan-rancangan apa yang ada pada-Ku mengenai kamu,
+  demikianlah firman Tuhan,
+  yaitu rancangan damai sejahtera dan bukan rancangan kecelakaan,
+  untuk memberikan kepadamu hari depan yang penuh harapan.”
+  </p>
+
+  <button onclick="nextSurat()">lanjut 🤍</button>
+</div>
+
+<!-- ENDING PAGE -->
+<div id="endingPage" class="hidden">
+
+  <div id="endingText" class="message" style="font-size:18px; line-height:1.7;"></div>
+
+  <button onclick="nextEnding()" style="margin-top:20px;">
+    lanjut 🤍
+  </button>
+
+  <div id="waGift" class="hidden" style="margin-top:20px;">
+    <p>kamu mau hadiah apa dari akuuuu? 😚</p>
+    <button onclick="goWA()">Mau Hadiah 🎁</button>
+  </div>
+
+</div>
+  
+<audio id="popSound">
+  <source src="pop.mp3" type="audio/mpeg">
+</audio>
+ 
+<audio id="endingSound" loop>
+  <source src="ending.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+
+
+<script>
+const step1 = document.getElementById("step1");
+const step2 = document.getElementById("step2");
+const step3 = document.getElementById("step3");
+const success = document.getElementById("success");
+const game1 = document.getElementById("game1");
+const game2 = document.getElementById("game2");
+const transition = document.getElementById("transition");
+const personal = document.getElementById("personal");
+const fotoKecil = document.getElementById("fotoKecil");
+const fotoMelet = document.getElementById("fotoMelet");
+const buildUp = document.getElementById("buildUp");
+const surprise = document.getElementById("surprise");
+const birthday = document.getElementById("birthday");
+const gift = document.getElementById("gift");
+const ayatTransisi = document.getElementById("ayatTransisi");
+const ayatPage = document.getElementById("ayatPage");
+const endingPage = document.getElementById("endingPage");
+
+const nama = document.getElementById("nama");
+const panggilan = document.getElementById("panggilan");
+const namakamu = document.getElementById("namakamu");
+const jawabanLagu = document.getElementById("jawabanLagu");
+const jawabanLirik = document.getElementById("jawabanLirik");
+
+const msg1 = document.getElementById("msg1");
+const msg2 = document.getElementById("msg2");
+const msg3 = document.getElementById("msg3");
+const msgGame = document.getElementById("msgGame");
+const msgLirik = document.getElementById("msgLirik");
+const msgGift = document.getElementById("msgGift");
+const msgBirthday = document.getElementById("msgBirthday");
+
+const endingText = document.getElementById("endingText");
+
+const imgKecil = document.getElementById("imgKecil");
+const captionKecil = document.getElementById("captionKecil");
+
+const imgMelet = document.getElementById("imgMelet");
+const captionMelet = document.getElementById("captionMelet");
+
+const imgSurprise = document.getElementById("imgSurprise");
+const captionSurprise = document.getElementById("captionSurprise");
+
+const fotoKamu = document.getElementById("fotoKamu");
+
+const lagu1 = document.getElementById("lagu1");
+const lagu2 = document.getElementById("lagu2");
+
+const namaBenar="adryan nathanael";
+const panggilanBenar="iyan";
+const namaKamuBenar="dea kristi br sebayang";
+
+const laguBenar="sesal";
+const lirikBenar="apalagi ada dea di sini";
+
+let clueIndex=0;
+let clueLirikIndex=0;
+let fotoIndex=0;
+let meletIndex=0;
+
+const clues=["durasi 4:55","5 huruf","lagu kita"];
+const clueLirik=["cewe cantik","cewe manis","cewe imut"];
+
+const fotoList=[
+{src:"kecil1.jpeg",text:"anjay handsome boy ga tuhhh😭"},
+{src:"kecil2.jpeg",text:"jujurr yang inii gemes bangettt😭"},
+{src:"kecil4.jpeg",text:"yg ini juga lagii, balik kecil aja gasihhh"}
+];
+
+const meletList=[
+{src:"melet1.jpeg",text:"ini awal banget mainn dan kamu udah dengan pose itu ternyataaa😭"},
+{src:"melet2.jpeg",text:"ini waktu di ayam rempah saran tasyaa wkwkwkwk"},
+{src:"melet3.jpeg",text:"ehh ini waktu kapan yachhh xixi jadi maloeee"},
+{src:"melet4.jpeg",text:"ehh ini tadinya mau masukin kamu aja, tapi sayang akunya kalo dicrop"},
+{src:"melet5.jpeg",text:"melet 4 😭"},
+{src:"melet6.jpeg",text:"melet 5 😭"},
+{src:"melet7.jpeg",text:"ini muka bantal bangett jujurrr😭"},
+{src:"melet8.jpeg",text:"nahhh ini ada cwe cantik ikutan melet lagiii"},
+{src:"melet9.jpeg",text:"ehhh ada lagi diaaa"},
+{src:"melet10.jpeg",text:"nah ini pap yg lupa one seen katanya, lumayan lah nambah slide owkwowkwok"},
+{src:"melet11.jpeg",text:"ehh ada cewe cantik lagi nimbrunggg"},
+{src:"melet12.jpeg",text:"intinya kacamata WKWKWKWKWK"},
+{src:"melet13.jpeg",text:"udah ahhh cape aku ikut melet teruzzz"}
+];
+
+
+let surpriseIndex = -1;
+
+const surpriseList = [
+  {src:"tutup.jpeg", text:"nahhh gituu pinterrr, abis ini langsung buka yaaaa"},
+  {src:"buka.jpeg", text:"NAHHH PINTER LAGIII😭😭😭"},
+  {src:"aku.jpeg", text:`TARAAAA
+EHH SALAHHH WKWKWK tapi gapapa biar semangat dulu liat kecantikankuuu`}
+];
+
+let endingIndex = 0;
+
+const endingSlides = [
+
+`sekarang giliran aku yang mau ngomong sedikit 🤍
+kali ini serius...
+dikit ajaaa kokkk hehe`,
+
+`haiii adryan nathanaelll
+manusia yang hari ini genap 20 tahun
+gimana rasanya, yan?`,
+
+`jujur ya…
+rasanya masih aneh aja
+kayak ga kerasa kita udah sampai di umur inii
+padahal kayaknya masih ngerasa di umur belasan yaaa`,
+
+`tapi di balik itu semua…
+ternyata kamu udah ngelewatin banyak hal lohh
+lebih banyak dari yang kadang kamu sadari sendiri
+terima kasih sudah bertahan sejauh ini`,
+
+`terima kasih udah membagi tawamu
+ke banyak orang, termasuk aku
+yang selalu ikut seneng
+tiap denger kamu ketawa`,
+
+`aku tau ga semua hari kamu ringan
+ga semua cerita kamu bisa kamu bagi
+tapi kamu tetap jalan, tetap jadi kamu
+dan itu udah lebih dari cukup`,
+
+`aku juga mau bilang sesuatu
+yang mungkin jarang aku bilang…
+kamu itu baik banget iyan
+dan sabar, dengan cara yang mungkin
+ga semua orang sadar`,
+
+`cara kamu memperlakukan orang lain
+cara kamu tetap ada buat orang-orang di sekitar kamu
+hal-hal kecil kayak gitu…
+sebenernya justru ga kecil`,
+
+`jadi tolong tetap jadi orang baik yaaa, yan
+walaupun kadang dunia ga selalu baik ke kamu
+walaupun kadang apa yang kamu kasih ke orang lain
+ga selalu balik dengan cara yang sama`,
+
+`because the world really needs 
+more people like you,
+and i hope life will be gentle to you too,
+in its own way`,
+
+`semoga di umur yang baru ini
+kamu lebih sering nemuin hal-hal yang bikin kamu tenang
+lebih banyak bahagia yang ga dipaksakan
+and more moments where you feel genuinely happy
+not just pretending to be okay`,
+
+`aku juga berharap…
+semoga kita bisa tetap sejauh ini
+tetap jadi temen
+yang saling ada satu sama lain`,
+
+`sampai nanti, di masa depan,
+cita-cita sederhana kita 
+buat rebutan bayar pas nongkrong itu 
+bener-bener kejadian yaa hehe`,
+
+`dan semoga…
+masih ada banyak foto-foto melet kita berikutnya
+yang mungkin keliatan aneh, 
+tapi diam-diam jadi bagian dari kenangan yang bakal kita inget lama`,
+
+`dan semoga…
+masih ada banyak malam random lainnya,
+buat ngeracunin orang-orang main gartic,
+main jebot, atau tebak angka bareng kita`,
+
+`yang kelihatannya simple sihh
+tapi selalu berhasil buat kita ketawa
+because somehow, hal-hal kecil kayak gitu 
+yang justru pengen dijaga lebih lama`,
+
+`kalau dunia lagi terlalu berisik,
+aku harap kamu selalu punya tempat untuk pulang
+entah itu orang, tempat 
+atau bahkan versi dirimu sendiri`,
+
+`dan kalau suatu hari kamu capek,
+ingat ya… kamu ga harus selalu kuat sendirian
+you don’t always have to 
+carry everything by yourself`,
+
+`makasih ya, udah jadi temen yang sejauh ini selalu ada
+semoga kita masih bisa ketawa bareng, 
+cerita hal-hal random,
+dan terus ada di banyak cerita 
+satu sama lain ke depannya`,
+
+
+`happy birthday, yann
+akuu sayangg iyannn 🤍`
+];
+
+function cekNama(){
+if(nama.value.toLowerCase().trim()===namaBenar){
+step1.classList.add("hidden");
+step2.classList.remove("hidden");
+}else msg1.innerText="salahhh, ayoo masa nama sendiri lupaaa😤";
+}
+
+function cekPanggilan(){
+if(panggilan.value.toLowerCase().trim()===panggilanBenar){
+step2.classList.add("hidden");
+step3.classList.remove("hidden");
+}else msg2.innerText="salahhh, coba inget-inget lagiii";
+}
+
+function cekAku(){
+if(namakamu.value.toLowerCase().trim()===namaKamuBenar){
+step3.classList.add("hidden");
+success.classList.remove("hidden");
+}else msg3.innerText="ihh masa gatauu, kitt heartt💔";
+}
+
+function nextPage(){
+success.classList.add("hidden");
+game1.classList.remove("hidden");
+}
+
+function cekLagu(){
+if(jawabanLagu.value.toLowerCase().trim()===laguBenar){
+
+msgGame.innerHTML = `
+YEAYYYY CONNECT 😭💙 <br><br>
+<button onclick="lanjutGame2()">Lanjut 🤍</button>
+`;
+
+lagu1.loop = true;
+lagu1.play();
+
+}else{
+msgGame.innerText="ihh ayolah baca pikirankuuu😭";
+}
+}
+
+function lanjutGame2(){
+lagu1.pause();
+lagu1.currentTime = 0;
+
+game1.classList.add("hidden");
+game2.classList.remove("hidden");
+}
+
+function kasihClue(){
+if(clueIndex<clues.length){
+msgGame.innerText=clues[clueIndex++];
+}
+}
+
+function cekLirik(){
+if(jawabanLirik.value.toLowerCase().trim()===lirikBenar){
+
+msgLirik.innerHTML = `
+WHAHAHAHAHHA SEMOGA PENCIPTANYA GA MARAH YAAA😭<br><br>
+<button onclick="lanjutTransition()">Lanjut 🤍</button>
+`;
+
+lagu2.loop = true;
+lagu2.play();
+
+}else{
+msgLirik.innerText="udahlah jangan gengsiii, tulis sesuai isi hati ajaaa";
+}
+}
+
+function lanjutTransition(){
+lagu2.pause();
+lagu2.currentTime = 0;
+
+game2.classList.add("hidden");
+transition.classList.remove("hidden");
+}
+
+function kasihClueLirik(){
+if(clueLirikIndex<clueLirik.length){
+msgLirik.innerText=clueLirik[clueLirikIndex++];
+}
+}
+
+function nextPersonal(){
+transition.classList.add("hidden");
+personal.classList.remove("hidden");
+}
+
+function lihatFoto(){
+msgPersonal.innerText="tunggu yaaaa";
+
+setTimeout(()=>{
+personal.classList.add("hidden");
+fotoKecil.classList.remove("hidden");
+},1500);
+}
+
+function gaMau(){
+msgPersonal.innerText="yakin nichhh? 😤";
+}
+
+function nextFoto(){
+fotoIndex++;
+if(fotoIndex<fotoList.length){
+imgKecil.src=fotoList[fotoIndex].src;
+captionKecil.innerText=fotoList[fotoIndex].text;
+}else{
+captionKecil.innerText="sekarang lanjuttt";
+
+setTimeout(()=>{
+fotoKecil.classList.add("hidden");
+fotoMelet.classList.remove("hidden");
+},1500);
+}
+}
+
+function nextMelet(){
+  meletIndex++;
+  if(meletIndex < meletList.length){
+    imgMelet.src = meletList[meletIndex].src;
+    captionMelet.innerText = meletList[meletIndex].text;
+  } else {
+    captionMelet.innerText = "stopp melet ga sihh kitaa😭😭";
+
+    setTimeout(() => {
+      fotoMelet.classList.add("hidden");
+      buildUp.classList.remove("hidden"); // 🔥 MASUK KE BUILDUP
+    }, 1500);
+  }
+}
+
+// TIUP LILIN
+function tiupLilin(){
+  document.getElementById("api").style.opacity = 0;
+
+  startConfetti(); // confetti keluar
+
+  let pop = document.getElementById("popSound");
+  pop.currentTime = 0;
+  pop.play(); // bunyi pop
+
+  msgBirthday.innerText = "YEAYYY PINTERNYAAAA 🎉😭";
+  setTimeout(() => {
+    birthday.classList.add("hidden");
+    gift.classList.remove("hidden");
+
+    mulaiGift();
+  }, 2000);
+}
+
+// DRAMA HADIAH
+function mulaiGift(){
+  msgGift.innerText = "tunggu dulu yaa… 😏";
+
+  setTimeout(() => {
+    msgGift.innerText = "bentar… deg-degan ga? 😭";
+  }, 2000);
+
+  setTimeout(() => {
+    msgGift.innerText = "TARAAAA 🎉";
+    fotoKamu.classList.remove("hidden");
+  }, 4000);
+
+  setTimeout(() => {
+    msgGift.innerText = "ini hadiah terbaik sih jujur 😌";
+  }, 6000);
+
+  setTimeout(() => {
+  msgGift.innerText = "cantik ga? makasii aku tau kok 😌";
+}, 8000);
+
+setTimeout(() => {
+  gift.classList.add("hidden");
+  ayatTransisi.classList.remove("hidden");
+}, 11000);
+}
+
+function nextSurprise(){
+buildUp.classList.add("hidden");
+surprise.classList.remove("hidden");
+}
+
+function nextSurpriseSlide(){
+  surpriseIndex++;
+
+  if(surpriseIndex < surpriseList.length){
+
+    // fade out
+    imgSurprise.style.opacity = 0;
+
+    setTimeout(() => {
+      imgSurprise.src = surpriseList[surpriseIndex].src;
+      captionSurprise.innerText = surpriseList[surpriseIndex].text;
+
+      // fade in
+      imgSurprise.style.opacity = 1;
+    }, 200);
+
+  } else {
+    captionSurprise.innerText = "tunggu ya… masih ada 😏";
+
+    setTimeout(() => {
+      surprise.classList.add("hidden");
+      birthday.classList.remove("hidden");
+    }, 1500);
+  }
+}
+
+function startConfetti(){
+  const container = document.getElementById("confetti");
+
+  for(let i=0; i<50; i++){
+    let conf = document.createElement("div");
+    conf.classList.add("confetti-piece");
+
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+    conf.style.animationDuration = (2 + Math.random()*2) + "s";
+
+    container.appendChild(conf);
+
+    setTimeout(() => {
+      conf.remove();
+    }, 3000);
+  }
+}
+
+function nextAyat(){
+  ayatTransisi.classList.add("hidden");
+  ayatPage.classList.remove("hidden");
+}
+
+
+function nextSurat(){
+  ayatPage.classList.add("hidden");
+  endingPage.classList.remove("hidden");
+
+  document.body.classList.add("ending-bg");
+
+  document.querySelector(".container").style.width = "540px";
+
+  endingIndex = 0;
+  endingText.innerText = endingSlides[0];
+
+  let music = document.getElementById("endingSound");
+  music.volume = 0.25;
+  music.play();
+}
+
+function nextEnding(){
+  endingIndex++;
+
+  if(endingIndex < endingSlides.length){
+    endingText.style.opacity = 0;
+
+    setTimeout(() => {
+      endingText.innerText = endingSlides[endingIndex];
+      endingText.style.opacity = 1;
+    }, 250);
+
+  } else {
+
+    endingText.innerText = "🤍";
+    document.querySelector("#endingPage button").style.display = "none";
+    document.getElementById("waGift").classList.remove("hidden");
+
+  }
+}
+function goWA(){
+  window.open(
+    "https://wa.me/6285896144682?text=Aku%20mau%20hadiah%20dari%20kamuuu%20😚",
+    "_blank"
+  );
+}
+
+</script>
+
+</body>
+</html>
